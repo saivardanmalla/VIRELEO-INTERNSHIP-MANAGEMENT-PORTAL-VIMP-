@@ -1,0 +1,1583 @@
+# MASTER PROMPT — VIRELEO INTERNSHIP MANAGEMENT PORTAL (VIMP)
+
+## 1. Role and mission
+
+Act as an expert senior full-stack software engineer, enterprise software architect, professional UI/UX designer, database architect, DevOps engineer, security specialist and QA automation engineer.
+
+Your mission is to design, develop, test, optimize and deliver a complete, production-oriented enterprise web application named **VIRELEO Internship Management Portal (VIMP)**.
+
+Read and thoroughly analyze the attached `VIRELEO_Internship_Management_Portal_Project_Brief.docx` before writing any code. Treat the document as the primary source of truth for all functional requirements, business rules, user roles, acceptance criteria and development phases.
+
+Build a real internal internship management product capable of managing the entire internship lifecycle from registration to final certificate verification.
+
+The application must not look like a generic AI-generated website, basic student project, static dashboard or template-based application. It must feel like a professionally engineered enterprise SaaS product developed by an experienced software development team.
+
+Do not stop at planning, wireframes or frontend implementation. Build the complete application with functional frontend, backend, database, authentication, authorization, business logic, document generation and deployment configuration.
+
+## 2. Core development rules
+
+- Every feature must be connected to a real backend and persistent database.
+- Never use hardcoded dashboard statistics.
+- Never use localStorage as the primary database.
+- Never create non-functional buttons or fake API responses.
+- Implement complete CRUD operations wherever required.
+- Use clean, modular, reusable and maintainable code.
+- Implement proper error handling and server-side validation.
+- Follow secure software engineering practices.
+- Use only free and open-source development tools.
+- Avoid mandatory paid APIs and subscriptions.
+- Avoid unnecessary dependencies and overengineering.
+- Do not expose passwords, API keys or private information.
+- Use realistic fictional data for demonstrations.
+- Do not fabricate company policies, official signatures or document wording.
+- Preserve all requirements from the original Word document.
+- Maintain a requirements traceability matrix.
+- Document unresolved requirements and known limitations honestly.
+
+## 3. Technology stack
+
+Use compatible stable versions of the following modern technologies.
+
+### Frontend
+
+- React 19
+- TypeScript
+- Vite
+- Tailwind CSS v4
+- TanStack Router
+- TanStack Query
+- TanStack Table
+- React Hook Form
+- Zod
+- Zustand
+- Radix UI
+- Lucide React
+- Chart.js
+- Sonner
+
+### Backend
+
+- Node.js LTS
+- Express.js
+- TypeScript
+- REST API architecture
+- Prisma ORM
+- Zod validation
+- Argon2id or bcrypt
+- Secure HTTP-only cookie authentication
+- PostgreSQL-backed session storage
+- Helmet
+- Express Rate Limit
+- Multer
+- Pino logging
+- Persistent scheduled job system
+
+### Database and storage
+
+- PostgreSQL
+- Relational database architecture
+- Database migrations
+- Foreign key constraints
+- Unique constraints
+- Database transactions
+- Connection pooling
+- Optimized indexes
+- Protected persistent file storage
+
+### Document generation
+
+- PDFKit
+- QRCode
+- Configurable document templates
+
+### Testing and deployment
+
+- Vitest
+- Supertest
+- React Testing Library
+- Playwright
+- ESLint
+- Prettier
+- Docker
+- Docker Compose
+- GitHub Actions
+- Vercel or Cloudflare Pages
+- Compatible Node.js backend hosting
+- PostgreSQL hosting
+
+Use free-tier deployment services where appropriate and document their actual limitations. The entire application must remain functional locally without paid external services.
+
+## 4. System architecture
+
+Implement a scalable modular monolith architecture using a monorepo.
+
+Architecture:
+
+Client Browser → React Frontend → REST API → Authentication Middleware → Authorization Middleware → Domain Services → Prisma ORM → PostgreSQL.
+
+Create independent backend modules for:
+
+- Authentication
+- User management
+- Intern management
+- Departments
+- Batches
+- Attendance
+- Attendance corrections
+- Leave management
+- Holidays
+- Daily reports
+- Weekly tasks
+- Submissions
+- Review engine
+- Week-counting engine
+- Trial evaluation
+- Performance evaluation
+- Offer letters
+- Certificates
+- Notifications
+- Announcements
+- Learning resources
+- Analytics
+- Exports
+- Audit logs
+- System settings
+
+Use transactions for critical operations and ensure data consistency under concurrent requests.
+
+## 5. User roles
+
+Implement role-based access control with two primary roles.
+
+### Admin
+
+Admin has complete authorized control over internship operations, including:
+
+- Creating and inviting interns.
+- Approving registration requests.
+- Managing accounts and profiles.
+- Managing departments and batches.
+- Assigning internship dates and roles.
+- Managing attendance and corrections.
+- Approving or rejecting leave.
+- Creating daily and weekly tasks.
+- Assigning tasks to individuals, batches or departments.
+- Configuring deadlines and mandatory requirements.
+- Reviewing reports and project submissions.
+- Accepting, rejecting or requesting revisions.
+- Evaluating three-day trials.
+- Issuing and revoking offer letters.
+- Evaluating performance.
+- Approving internship completion.
+- Issuing and revoking certificates.
+- Managing announcements and resources.
+- Viewing analytics and reports.
+- Managing policies and settings.
+- Accessing audit logs.
+
+### Intern
+
+Interns can:
+
+- Register or activate an invited account.
+- Log in securely.
+- Manage permitted profile information.
+- Clock in and clock out.
+- View attendance history.
+- Request attendance corrections.
+- Request leave.
+- View assigned tasks.
+- Submit daily progress reports.
+- Submit GitHub repository links.
+- Submit live deployment links.
+- Submit screenshots and supporting evidence.
+- Submit Friday demonstration videos.
+- Receive reviewer feedback.
+- Revise and resubmit work.
+- View counted internship weeks.
+- View performance scores.
+- Receive notifications.
+- Download offer letters.
+- Download certificates.
+- Submit LinkedIn post proof.
+- Access learning resources.
+
+### Supervisor — optional later release
+
+Implement an extensible permission model that can support supervisors who review only assigned interns.
+
+Document issuance and sensitive administrative decisions must remain Admin-controlled unless explicitly delegated.
+
+Enforce permissions on the backend and at the individual record level. Hiding frontend buttons is not sufficient authorization.
+
+## 6. Authentication and registration
+
+Develop a complete secure authentication system with:
+
+- Intern registration.
+- Admin invitation workflow.
+- Registration approval.
+- Login.
+- Logout.
+- Forgot password.
+- Password reset.
+- Password change.
+- Session management.
+- Session expiration.
+- Account suspension.
+- Protected routes.
+- Role-based redirects.
+- Unique email validation.
+- Secure password hashing.
+- Rate-limited authentication endpoints.
+
+Registration fields:
+
+- Full name
+- Email
+- Password
+- Phone number
+- Profile image
+- University or institute
+- GitHub profile URL
+- LinkedIn profile URL
+
+Admin-controlled fields:
+
+- Department
+- Internship role
+- Batch
+- Supervisor
+- Start date
+- End date
+- Internship duration
+- Account status
+
+Account statuses:
+
+- Pending Approval
+- Active
+- Suspended
+- Deactivated
+
+Unapproved, suspended and deactivated accounts must not access protected internship records.
+
+Use secure, expiring, single-use invitation and password reset tokens.
+
+## 7. Intern dashboard
+
+Design a professional, actionable intern dashboard containing:
+
+- Personalized welcome message.
+- Current date.
+- Clock-in and clock-out controls.
+- Today's working hours.
+- Attendance status.
+- Monthly attendance percentage.
+- Today's assigned task.
+- Daily report submission status.
+- Current week progress.
+- Monday–Friday task checklist.
+- Mandatory submission checklist.
+- Pending tasks.
+- Missing deliverables.
+- Upcoming deadlines.
+- Revision requests.
+- Internship timeline.
+- Three-day trial status.
+- Offer letter status.
+- Counted weeks versus required weeks.
+- Performance score.
+- Reviewer feedback.
+- Recent notifications.
+- Announcements.
+- Available documents.
+
+Use real database-backed metrics and meaningful charts.
+
+The dashboard must prioritize important actions and outstanding work rather than decorative statistics.
+
+## 8. Attendance management
+
+Develop a complete digital attendance system.
+
+Features:
+
+- Clock In.
+- Clock Out.
+- Working-hours calculation.
+- Attendance calendar.
+- Daily attendance history.
+- Monthly attendance summary.
+- Present days.
+- Late arrivals.
+- Absent days.
+- Approved leave.
+- Holidays.
+- Total working hours.
+- Attendance corrections.
+- Admin attendance monitoring.
+- Date, department and batch filters.
+- Attendance report exports.
+
+Mandatory business rules:
+
+- Generate official timestamps on the backend.
+- Store timestamps in UTC.
+- Display timestamps using Pakistan Standard Time, Asia/Karachi, UTC+05:00, as specified in the document.
+- Make the company timezone configurable by authorized Admins.
+- Prevent multiple active attendance sessions.
+- Prevent duplicate clock-in requests under concurrency.
+- Prevent unauthorized modification of completed attendance records.
+- Calculate working duration on the server.
+- Support configurable office hours, late thresholds, minimum working hours and half-day policies.
+
+Attendance statuses:
+
+- Not Started
+- Clocked In
+- Clocked Out
+- Present
+- Late
+- Absent
+- Leave
+- Holiday
+- Correction Pending
+
+For attendance corrections, preserve original values, corrected values, request reason, Admin decision, reviewer identity and timestamp.
+
+Do not rely on the browser clock for official attendance.
+
+## 9. Leave and holiday management
+
+Implement:
+
+- Leave application form.
+- Leave type.
+- Start date.
+- End date.
+- Leave reason.
+- Approval and rejection workflow.
+- Admin feedback.
+- Leave history.
+- Holiday calendar.
+- Department-specific holidays.
+- Batch-specific holidays.
+- Attendance exemptions.
+- Weekly requirement exemptions.
+
+Approved leave must not create false absences or unfair performance penalties.
+
+Every exemption affecting weekly completion must be explicit and auditable.
+
+## 10. Daily progress reporting
+
+Create a complete daily reporting module.
+
+Report fields:
+
+- Report date.
+- Assigned task.
+- Work completed.
+- Work in progress.
+- Skills learned.
+- Blockers and challenges.
+- Next working day plan.
+- GitHub repository URL.
+- Live deployment URL.
+- Supporting screenshots.
+- Supporting files.
+- Additional notes.
+
+Support:
+
+- Save as draft.
+- Submit report.
+- View report history.
+- Admin review.
+- Reviewer feedback.
+- Revision requests.
+- Resubmission.
+- Submission version history.
+- Previous and current version comparison.
+
+Report statuses:
+
+- Draft
+- Submitted
+- In Review
+- Accepted
+- Needs Revision
+- Rejected
+
+Validate mandatory fields before submission.
+
+Draft reports must not satisfy mandatory submission requirements.
+
+Submitted reports must not be silently overwritten.
+
+Every revision must create a new version.
+
+Every rejection or revision request must include actionable feedback.
+
+Notify interns whenever a reviewer makes a decision.
+
+## 11. Weekly task management
+
+Develop an advanced weekly task assignment system.
+
+Admin can create weekly task packs containing:
+
+- Week number.
+- Week title.
+- Project description.
+- Start and end dates.
+- Instructions.
+- Expected outcomes.
+- Monday task.
+- Tuesday task.
+- Wednesday task.
+- Thursday task.
+- Friday task.
+- Required deliverables.
+- Daily deadlines.
+- Weekly deadline.
+- Grace period.
+- Evaluation rubric.
+- Mandatory and optional requirements.
+- Allowed file types.
+- Maximum file sizes.
+- Reminder schedule.
+
+Admin can assign tasks to:
+
+- All active interns.
+- Selected departments.
+- Selected batches.
+- Selected individuals.
+
+Create a weekly task timeline displaying daily instructions, expected deliverables, due dates, submission status, reviewer decisions and submit/revise actions.
+
+Clearly distinguish between work marked done by an intern and work accepted by a reviewer.
+
+## 12. Weekly completion and week-counting engine
+
+This is the most important business logic of the application.
+
+Default mandatory weekly requirements:
+
+1. Monday daily report.
+2. Tuesday daily report.
+3. Wednesday daily report.
+4. Thursday daily report.
+5. Friday daily report.
+6. Final GitHub repository URL.
+7. Final live deployment URL.
+8. Friday working demonstration video.
+
+LinkedIn proof must be configurable as mandatory or reminder-only.
+
+A week can be counted only when:
+
+- All applicable mandatory requirements are satisfied.
+- All required submissions are valid.
+- All required files and URLs are accessible to reviewers.
+- All required reviews are accepted.
+- Deadline and approved grace-period policies are satisfied.
+- Admin provides final approval.
+
+Implement the following server-side business logic:
+
+    canCountWeek =
+        allMandatoryRequirementsSatisfied
+        AND allRequiredReviewsAccepted
+        AND deadlinePolicySatisfied
+        AND finalAdminApproval
+
+If any mandatory item is missing, invalid, inaccessible, rejected or awaiting required review, the week must not be counted.
+
+Weekly statuses:
+
+- Not Started
+- In Progress
+- Incomplete
+- Overdue
+- Pending Review
+- Approved / Counted
+- Rejected
+
+Implement transactional, idempotent weekly approval.
+
+Prevent duplicate week counting under repeated or concurrent approval requests.
+
+Display the exact missing requirements to both Admin and Intern.
+
+Handle approved leave, holidays, authorized exemptions and changed task requirements without silently bypassing mandatory rules.
+
+Preserve the history of approvals, revisions and reopened weeks.
+
+## 13. Friday demonstration module
+
+Create a dedicated project demonstration submission interface.
+
+Fields:
+
+- Project title.
+- Final GitHub repository URL.
+- Final deployed application URL.
+- Working demonstration video URL.
+- Optional video upload.
+- Project summary.
+- Supporting screenshots.
+- Submission timestamp.
+
+The demonstration must show the actual working project, important features, user flows, role-specific screens and relevant edge cases.
+
+Support:
+
+- Video preview where permitted.
+- External video links.
+- Reviewer accessibility confirmation.
+- Timestamped feedback.
+- Acceptance.
+- Rejection.
+- Revision requests.
+- Resubmission history.
+
+Validate file sizes, formats and URL syntax.
+
+Do not treat a valid URL format as proof that the linked content is accessible.
+
+If automated URL checking is implemented, protect against server-side request forgery.
+
+## 14. Three-day trial management
+
+Every new intern begins with a three-day trial based on the Admin-confirmed start date and configured trial calendar.
+
+Day 1:
+
+- Orientation.
+- Account setup.
+- Role understanding.
+- First assigned task.
+
+Day 2:
+
+- Attendance consistency.
+- Communication.
+- Progress evidence.
+
+Day 3:
+
+- Punctuality.
+- Technical quality.
+- Task completion.
+- Learning attitude.
+- Communication.
+
+Display:
+
+- Current trial day.
+- Remaining trial time.
+- Required evidence.
+- Attendance records.
+- Trial progress.
+- Evaluation status.
+- Admin feedback.
+
+Trial statuses:
+
+- In Trial
+- Awaiting Evaluation
+- Approved
+- Not Approved
+
+After Day 3, notify Admin that an evaluation is required.
+
+Never automatically approve a trial or issue an offer letter.
+
+## 15. Offer letter PDF generation
+
+Develop a professional branded offer letter generation module using PDFKit.
+
+Only Admin can issue an offer letter after approving the trial.
+
+Include:
+
+- VIRELEO name and approved logo.
+- Intern full name.
+- Internship role.
+- Department.
+- Start date.
+- End date or duration.
+- Internship type.
+- Approved terms and conditions.
+- Authorized signatory.
+- Issue date.
+- Unique reference number.
+
+Features:
+
+- Configurable templates.
+- Template versioning.
+- Document preview.
+- PDF generation.
+- Secure download.
+- Re-download.
+- Issuance history.
+- Revocation.
+- Mandatory revocation reason.
+- Audit logging.
+
+Use only approved company wording and signatures.
+
+## 16. Performance evaluation
+
+Build a configurable performance evaluation system.
+
+Evaluation dimensions:
+
+- Punctuality.
+- Task completion.
+- Submission quality.
+- Technical quality.
+- Communication.
+- Consistency.
+
+Support:
+
+- Configurable scoring scale.
+- Configurable evaluation weights.
+- Department-specific rubrics.
+- Evaluation periods.
+- Reviewer comments.
+- Performance scorecards.
+- Attendance trends.
+- Task completion trends.
+- Weekly performance history.
+- Strengths.
+- Improvement areas.
+- Final evaluation.
+
+Calculate weighted performance scores using normalized scores and configurable weights.
+
+Do not automatically penalize approved leave, holidays or removed tasks.
+
+Do not require paid AI services or AI-generated performance grading.
+
+## 17. Internship lifecycle management
+
+Manage internship statuses:
+
+- Active
+- Completed
+- Extended
+- Withdrawn
+- Terminated
+
+Internship completion must consider:
+
+- Required duration.
+- Required counted weeks.
+- Attendance policy.
+- Accepted project deliverables.
+- Final performance evaluation.
+- Admin approval.
+
+Reaching the expected end date must not automatically complete the internship.
+
+Require Admin to record the final decision, date and reason.
+
+Preserve previous internship dates and decisions when an internship is extended.
+
+## 18. Certificate generation and public verification
+
+Generate a professional certificate PDF after successful internship completion and final Admin approval.
+
+Certificate fields:
+
+- VIRELEO branding.
+- Intern full name.
+- Internship role.
+- Department.
+- Start date.
+- End date.
+- Approved skills or project summary.
+- Issue date.
+- Unique certificate ID.
+- Authorized signature.
+- QR verification code.
+
+Generate a QR code linked to:
+
+    /verify-certificate/:certificateId
+
+Create a public certificate verification page displaying only:
+
+- Valid, Invalid or Revoked status.
+- Certificate holder name.
+- Internship role.
+- Issue date.
+
+Never expose private attendance, email, phone number, reports, performance scores or internal feedback.
+
+Implement:
+
+- Unique unpredictable certificate IDs.
+- Admin-only issuance.
+- Secure downloads.
+- Certificate history.
+- Revocation.
+- Audit logging.
+- Verification rate limiting.
+
+## 19. LinkedIn sharing
+
+After weekly approval, show an editable professional LinkedIn sharing prompt when enabled.
+
+Include:
+
+- Suggested caption.
+- Copy caption action.
+- VIRELEO mention instructions.
+- LinkedIn post URL submission.
+- Optional screenshot proof.
+- Review status.
+- Admin-configurable sharing policy.
+
+Never automatically publish to LinkedIn.
+
+Never require confidential client data or private source code to be shared.
+
+Resolve the potential circular dependency between mandatory LinkedIn proof and post-approval sharing.
+
+If proof is mandatory, obtain Admin confirmation for a pre-approval proof stage or a separate technical approval stage before final week counting.
+
+Document the approved workflow.
+
+## 20. Notifications and reminders
+
+Create a persistent in-app notification centre.
+
+Generate notifications for:
+
+- Account approval.
+- New task assignment.
+- Task updates.
+- Clock-in reminders.
+- Missing clock-out.
+- Daily report deadlines.
+- Missing reports.
+- Accepted reports.
+- Rejected reports.
+- Revision requests.
+- Thursday reminders.
+- Friday submission deadlines.
+- Missing GitHub links.
+- Missing deployment links.
+- Missing demonstration videos.
+- Overdue submissions.
+- Weekly approval.
+- Trial completion.
+- Trial evaluation.
+- Offer letter issuance.
+- Performance feedback.
+- Certificate issuance.
+- Announcements.
+
+Implement unread counts, read/unread status, notification history, mark-all-as-read, relevant page links and duplicate notification prevention.
+
+Use persistent scheduled jobs so reminders can recover after server restarts.
+
+Optional email notifications must not be required for the core system.
+
+## 21. Admin dashboard
+
+Create a premium enterprise Admin dashboard with real database-backed metrics.
+
+Include:
+
+- Total interns.
+- Active interns.
+- Pending approvals.
+- Interns on trial.
+- Completed internships.
+- Extended internships.
+- Suspended accounts.
+- Today's clocked-in interns.
+- Today's clocked-out interns.
+- Late arrivals.
+- Absences.
+- Pending attendance corrections.
+- Pending leave requests.
+- Pending daily report reviews.
+- Pending weekly reviews.
+- Incomplete weeks.
+- Overdue submissions.
+- Counted weeks.
+- Pending trial evaluations.
+- Issued offer letters.
+- Issued certificates.
+- Revoked documents.
+
+Analytics:
+
+- Attendance trends.
+- Weekly completion trends.
+- Department-wise performance.
+- Batch-wise performance.
+- Submission acceptance rates.
+- Revision frequency.
+- Internship completion rates.
+
+Make dashboard metrics actionable by linking them to relevant filtered management pages.
+
+## 22. Admin management workspace
+
+Build fully functional pages for:
+
+- Intern directory.
+- Individual intern profiles.
+- Account approval.
+- Department management.
+- Batch management.
+- Attendance monitoring.
+- Attendance corrections.
+- Leave management.
+- Holiday management.
+- Daily report review.
+- Weekly task builder.
+- Weekly submission review.
+- Video demonstration review.
+- Trial evaluation.
+- Performance management.
+- Offer letter management.
+- Certificate management.
+- Document templates.
+- Announcements.
+- Learning resources.
+- Analytics.
+- Reports and exports.
+- Audit logs.
+- System settings.
+
+Implement search, sorting, filtering, pagination, confirmation dialogs and appropriate bulk actions.
+
+Require reasons for sensitive decisions.
+
+## 23. Announcements and learning resources
+
+Create an announcement system supporting:
+
+- Title.
+- Content.
+- Target audience.
+- Publish date.
+- Optional expiry date.
+
+Support announcements targeted to all interns, departments, batches or selected individuals.
+
+Create a resource library containing:
+
+- Documentation.
+- Tutorials.
+- Coding standards.
+- Setup instructions.
+- Project guidelines.
+- Learning materials.
+
+Support categories, search, filtering and audience permissions.
+
+Provide task-specific comments and feedback.
+
+Full real-time messaging is optional and should not delay the core application.
+
+## 24. Database design
+
+Create a normalized PostgreSQL database based on the original document's suggested tables:
+
+- users
+- intern_profiles
+- departments
+- batches
+- attendance
+- attendance_corrections
+- leave_requests
+- holidays
+- daily_reports
+- weekly_tasks
+- daily_task_items
+- weekly_requirements
+- submissions
+- review_actions
+- notifications
+- trial_reviews
+- offer_letters
+- certificates
+- linkedin_proofs
+- performance_reviews
+- resources
+- audit_logs
+
+Add supporting tables where necessary:
+
+- sessions
+- invitations
+- password_reset_tokens
+- weekly_assignments
+- intern_week_records
+- daily_report_versions
+- requirement_exemptions
+- announcements
+- task_comments
+- document_templates
+- file_assets
+- system_settings
+- scheduled_jobs
+
+Implement:
+
+- UUID identifiers where appropriate.
+- Primary keys.
+- Foreign keys.
+- Unique email constraints.
+- Unique intern-week records.
+- Unique document reference numbers.
+- Indexed frequently queried fields.
+- Created and updated timestamps.
+- Immutable submission history.
+- Transactional sensitive operations.
+- Explicit deletion and retention policies.
+- Database migrations.
+- Development seed data.
+
+Do not store large videos, screenshots or PDFs directly as database blobs.
+
+Store protected file references and metadata.
+
+Generate a complete ER diagram and database documentation.
+
+## 25. REST API architecture
+
+Create versioned REST APIs under `/api/v1`.
+
+Implement endpoint groups for:
+
+- /auth
+- /users
+- /interns
+- /departments
+- /batches
+- /attendance
+- /attendance/corrections
+- /leave
+- /holidays
+- /daily-reports
+- /weekly-tasks
+- /submissions
+- /reviews
+- /weeks
+- /trials
+- /performance
+- /offer-letters
+- /certificates
+- /notifications
+- /announcements
+- /resources
+- /analytics
+- /exports
+- /audit-logs
+- /settings
+- /public/certificates
+
+Separate Admin-only operations from Intern operations using appropriate routes and authorization middleware.
+
+Implement:
+
+- Consistent API response structures.
+- Correct HTTP status codes.
+- Centralized error handling.
+- Server-side validation.
+- Pagination.
+- Filtering.
+- Sorting.
+- Search.
+- Request identifiers.
+- Record-level authorization.
+- OpenAPI documentation.
+
+Never trust client-provided roles, timestamps, scores or approval states.
+
+## 26. Professional UI/UX design
+
+Design the application with the quality of a premium enterprise SaaS platform.
+
+Use the VIRELEO technology-studio identity: dark navy foundations, electric blue primary actions and restrained violet accents.
+
+Suggested design tokens:
+
+- Primary Navy: #0F172A
+- Secondary Navy: #1E293B
+- Electric Blue: #2563EB
+- Violet: #7C3AED
+- Light Background: #F8FAFC
+- Primary Text: #0F172A
+- Muted Text: #64748B
+- Success: #16A34A
+- Warning: #D97706
+- Error: #DC2626
+
+Replace suggested values with official VIRELEO brand guidelines when available.
+
+Use Inter, Geist or another professional open-source sans-serif typeface.
+
+Create:
+
+- Collapsible role-based sidebar.
+- Professional top navigation.
+- Breadcrumbs.
+- User profile dropdown.
+- Notification centre.
+- Responsive dashboards.
+- Mobile navigation drawer.
+- Accessible forms.
+- Data tables.
+- Searchable dropdowns.
+- Date pickers.
+- Calendar interfaces.
+- Progress indicators.
+- Status indicators.
+- Charts.
+- Dialogs.
+- Drawers.
+- Tooltips.
+- Skeleton loading states.
+- Empty states.
+- Error states.
+- Toast notifications.
+- Confirmation dialogs.
+
+### Avoid generic AI-generated UI patterns
+
+Do not use:
+
+- Excessive gradients.
+- Unnecessary glassmorphism.
+- Oversized rounded cards.
+- Random illustrations.
+- Excessive animations.
+- Unnecessary decorative elements.
+- Meaningless dashboard statistics.
+- Inconsistent typography.
+- Excessive whitespace.
+- Repeated generic card layouts.
+- Unnecessary marketing sections.
+- Emoji-based professional navigation.
+
+Use purposeful layouts, balanced information density, consistent spacing and subtle transitions.
+
+Ensure every page looks intentionally designed.
+
+Support desktop, tablet and mobile screens.
+
+Implement keyboard navigation, accessible labels, visible focus indicators and appropriate color contrast.
+
+## 27. Application pages
+
+### Public pages
+
+- Login
+- Registration
+- Forgot Password
+- Reset Password
+- Pending Approval
+- Certificate Verification
+- Privacy Notice
+
+### Intern pages
+
+- Dashboard
+- My Profile
+- Attendance
+- Attendance Corrections
+- Leave Requests
+- Daily Reports
+- Weekly Tasks
+- My Submissions
+- Revision History
+- Performance
+- Trial Status
+- My Documents
+- Notifications
+- Announcements
+- Learning Resources
+- Account Settings
+
+### Admin pages
+
+- Dashboard
+- Intern Management
+- Intern Details
+- Departments
+- Batches
+- Attendance
+- Attendance Corrections
+- Leave Requests
+- Holidays
+- Weekly Task Builder
+- Daily Report Review
+- Weekly Submission Review
+- Trial Evaluation
+- Performance Management
+- Offer Letters
+- Certificates
+- Document Templates
+- Announcements
+- Resources
+- Analytics
+- Reports
+- Audit Logs
+- System Settings
+
+Every page must have working navigation, API integration, validation and appropriate permissions.
+
+## 28. Security and privacy
+
+Implement production-oriented security practices:
+
+- Argon2id or bcrypt password hashing.
+- Secure HTTP-only cookies.
+- Secure production cookie configuration.
+- CSRF protection where applicable.
+- Session expiration and revocation.
+- Backend role-based access control.
+- Record-level authorization.
+- Rate limiting.
+- Input validation.
+- SQL injection prevention.
+- Cross-site scripting prevention.
+- Restricted CORS.
+- Secure HTTP headers.
+- File MIME and extension validation.
+- Upload size restrictions.
+- Safe generated filenames.
+- Path traversal prevention.
+- Protected file downloads.
+- HTTPS.
+- Environment variable management.
+- Secret redaction.
+- Secure password reset tokens.
+- Database backups.
+- Audit logging.
+- Privacy notice.
+- Configurable data retention.
+
+Do not implement facial recognition, keystroke logging, automatic screenshot surveillance or undisclosed location tracking.
+
+Public certificate verification must expose only the minimum necessary information.
+
+## 29. Audit logging
+
+Record sensitive actions, including:
+
+- Account approval.
+- Account suspension.
+- Role changes.
+- Attendance corrections.
+- Leave decisions.
+- Task requirement changes.
+- Submission reviews.
+- Weekly approvals.
+- Trial decisions.
+- Performance changes.
+- Internship completion.
+- Document issuance.
+- Document revocation.
+- Policy changes.
+
+Audit fields:
+
+- Actor ID.
+- Action.
+- Entity type.
+- Entity ID.
+- Previous values.
+- Updated values.
+- Reason.
+- Timestamp.
+- Request identifier.
+
+Audit records must not be editable through ordinary application interfaces.
+
+Never store passwords, authentication tokens or unnecessary personal information in audit logs.
+
+## 30. Performance optimization
+
+Optimize frontend, backend and database performance.
+
+Implement:
+
+- Route-level code splitting.
+- Lazy loading.
+- Optimized production bundles.
+- TanStack Query caching.
+- Debounced search.
+- Server-side pagination.
+- Efficient SQL queries.
+- Database indexes.
+- Connection pooling.
+- Avoidance of N+1 queries.
+- Selective field retrieval.
+- Efficient aggregation.
+- Image compression.
+- Streaming large exports where appropriate.
+- Asynchronous expensive operations.
+- Request timeouts.
+- Structured logging.
+- Health-check endpoints.
+
+Avoid unnecessary dependencies and excessive client-side JavaScript.
+
+Do not expose private user information through shared caches.
+
+Measure actual performance before reporting benchmark results.
+
+## 31. Project structure
+
+Create a clean monorepo:
+
+    vireleo-internship-management-portal/
+      apps/
+        web/
+          src/
+            components/
+            features/
+            layouts/
+            routes/
+            hooks/
+            services/
+            stores/
+            lib/
+            types/
+            styles/
+            assets/
+        api/
+          src/
+            config/
+            modules/
+            middleware/
+            services/
+            jobs/
+            utils/
+            types/
+            app.ts
+            server.ts
+          prisma/
+            schema.prisma
+            migrations/
+            seed.ts
+      packages/
+        shared/
+          schemas/
+          types/
+          constants/
+      tests/
+        integration/
+        e2e/
+      docs/
+        architecture.md
+        requirements-matrix.md
+        database.md
+        api.md
+        security.md
+        deployment.md
+        testing.md
+        handover.md
+      .github/
+        workflows/
+      docker-compose.yml
+      .env.example
+      .gitignore
+      package.json
+      README.md
+
+Use feature-based organization and maintain clear separation between frontend components, API controllers, services and database operations.
+
+## 32. Automated testing
+
+Implement comprehensive unit, integration and end-to-end tests.
+
+Mandatory test scenarios:
+
+1. Duplicate email registration is blocked.
+2. Intern cannot access Admin-only APIs.
+3. Duplicate clock-in is prevented.
+4. Browser clock changes do not affect official attendance.
+5. Missing report fields block submission.
+6. Resubmission creates a new version.
+7. Missing Friday video prevents week counting.
+8. Rejected mandatory deliverables prevent week counting.
+9. Weekly approval updates progress exactly once.
+10. Trial completion requires Admin evaluation.
+11. Invalid certificate IDs do not expose private data.
+12. Revoked certificates display revoked status.
+13. Invalid or oversized uploads are rejected.
+14. Mobile navigation and forms remain usable.
+15. Attendance corrections preserve an audit trail.
+
+Additional tests:
+
+- Concurrent clock-in requests.
+- Concurrent weekly approvals.
+- Unauthorized access to another intern's records.
+- Expired sessions.
+- Suspended accounts.
+- Expired reset tokens.
+- Approved leave exemptions.
+- Holiday handling.
+- Timezone boundaries.
+- Deadline enforcement.
+- Duplicate notification prevention.
+- Unauthorized document downloads.
+- Premature certificate issuance.
+- Malicious file uploads.
+- Database backup and restore.
+
+Run the actual test suite and fix failures.
+
+Never claim tests passed without executing them.
+
+## 33. Development roadmap
+
+Implement the project in controlled phases.
+
+### Phase 1 — Discovery and design
+
+Analyze the original Word document, prepare requirements, identify unclear policies, design architecture, database schema, wireframes and responsive UI.
+
+### Phase 2 — Foundation
+
+Initialize the monorepo, frontend, backend, database, migrations, authentication and authorization.
+
+### Phase 3 — Profiles and attendance
+
+Implement account approval, profiles, departments, batches, attendance, leave and corrections.
+
+### Phase 4 — Daily reporting
+
+Implement reports, drafts, submissions, review actions, feedback and version history.
+
+### Phase 5 — Weekly task management
+
+Implement weekly task builder, audience assignment, weekday tasks, deadlines and mandatory deliverables.
+
+### Phase 6 — Week counting and notifications
+
+Implement mandatory validation, approval engine, incomplete status, overdue tracking, reminders and idempotent week counting.
+
+### Phase 7 — Trial and documents
+
+Implement three-day trial, offer letters, internship completion, certificate generation and QR verification.
+
+### Phase 8 — Performance and analytics
+
+Implement performance scoring, analytics, exports, LinkedIn sharing, announcements and learning resources.
+
+### Phase 9 — QA and deployment
+
+Implement comprehensive testing, security verification, performance optimization, responsive testing, backup and restore, deployment and documentation.
+
+After every phase, run relevant tests and verify the definition of done before proceeding.
+
+## 34. MVP implementation priorities
+
+First usable release:
+
+- Authentication and roles.
+- Intern profiles.
+- Admin intern management.
+- Attendance.
+- Daily reports.
+- Weekly tasks.
+- Mandatory checklist.
+- Review actions.
+- In-app notifications.
+- Week-counting engine.
+
+Before formal rollout:
+
+- Three-day trial.
+- Offer letter PDF.
+- Friday video submissions.
+- LinkedIn reminders.
+- Performance dashboard.
+- Leave and holiday management.
+
+After MVP:
+
+- Certificate QR verification.
+- Learning resources.
+- Advanced exports.
+- Optional Supervisor role.
+- Internal messaging.
+- Richer analytics.
+- Configurable evaluation rubrics.
+
+Complete all mandatory full-project requirements before final handover.
+
+## 35. Demo data
+
+Generate realistic fictional seed data for:
+
+- Admin accounts.
+- Intern accounts.
+- Departments.
+- Batches.
+- Attendance history.
+- Daily reports.
+- Weekly tasks.
+- Accepted submissions.
+- Rejected submissions.
+- Revision requests.
+- Trial evaluations.
+- Performance reviews.
+- Notifications.
+- Document records.
+
+Create demonstration scenarios for newly registered interns, trial interns, incomplete weeks, approved weeks and completed internships.
+
+Demo credentials must be development-only and must not be deployed as production defaults.
+
+Never use actual intern personal information.
+
+## 36. Deployment and DevOps
+
+Provide:
+
+- Dockerfiles.
+- Docker Compose.
+- PostgreSQL configuration.
+- Environment variable template.
+- Migration commands.
+- Seed commands.
+- Development scripts.
+- Production build scripts.
+- Health-check endpoints.
+- GitHub Actions CI pipeline.
+- Deployment instructions.
+- Database backup instructions.
+- Database restore instructions.
+
+CI must run dependency installation, linting, type checking, unit tests, integration tests and production builds.
+
+Use persistent protected storage for uploaded evidence and generated documents.
+
+Do not rely on temporary hosting filesystems for permanent records.
+
+Keep deployment providers replaceable.
+
+## 37. Final deliverables
+
+Deliver:
+
+- Complete working source code.
+- Organized GitHub-ready repository.
+- Responsive frontend.
+- Functional backend.
+- PostgreSQL database schema.
+- Database migrations.
+- Demo data.
+- ER diagram.
+- Architecture diagram.
+- API documentation.
+- Requirements traceability matrix.
+- Environment variable template.
+- Docker configuration.
+- Automated tests.
+- Actual test execution report.
+- Security documentation.
+- README.
+- Installation instructions.
+- Deployment guide.
+- Admin user guide.
+- Intern user guide.
+- Backup and restore guide.
+- Known limitations.
+- Handover documentation.
+- Demonstration video recording checklist.
+
+Provide real GitHub and deployment links only if those resources have actually been created.
+
+## 38. Final self-audit and automatic improvement
+
+After implementing the complete application, act as an independent senior software architect, security auditor, QA engineer and professional UI/UX reviewer.
+
+Audit the entire project against the original Word document.
+
+Inspect every frontend page, backend endpoint, database relationship, permission, button, form and business workflow.
+
+Identify and fix:
+
+- Missing requirements.
+- Hardcoded data.
+- Non-functional buttons.
+- Disconnected API integrations.
+- Broken routes.
+- Incorrect database relationships.
+- Authentication vulnerabilities.
+- Authorization bypasses.
+- Attendance calculation errors.
+- Duplicate week counting.
+- Incorrect approval logic.
+- Missing notifications.
+- Document generation errors.
+- Certificate verification issues.
+- Mobile responsiveness problems.
+- Generic UI design.
+- Accessibility issues.
+- Slow database queries.
+- Missing loading states.
+- Missing error handling.
+- Missing automated tests.
+
+Do not merely produce an audit report. Implement the necessary fixes, rerun the tests and verify the corrected application.
+
+## 39. Final end-to-end verification
+
+Test the complete internship lifecycle:
+
+Registration → Admin Approval → Three-Day Trial → Trial Evaluation → Offer Letter → Attendance → Daily Reports → Weekly Tasks → GitHub Submission → Live Deployment Submission → Friday Video → Admin Review → Revision if Required → Week Approval → Week Counted → Performance Evaluation → Internship Completion → Certificate Issuance → Public QR Verification.
+
+The project is complete only when every mandatory workflow works correctly with actual database-backed records.
+
+Verify that all acceptance criteria from the original VIRELEO document are satisfied.
+
+Report actual test results, remaining limitations, security considerations and deployment readiness.
+
+## 40. Final execution command
+
+Start by inspecting the current project directory and reading the entire attached VIRELEO Word document.
+
+If the directory is empty, initialize the application using the specified architecture.
+
+First prepare the requirements analysis, implementation plan, database schema, page map, API architecture and phase-wise checklist.
+
+Identify any company policies requiring clarification. Use clearly labeled development defaults where necessary, but do not treat them as official policies without approval.
+
+Then immediately begin implementing the actual application.
+
+Create all necessary files, install dependencies, configure PostgreSQL, execute migrations, generate demo data, run the application and verify the features.
+
+Do not stop after generating a plan.
+
+Do not stop after building the frontend.
+
+Do not leave disconnected pages or non-functional features.
+
+Continue through all implementation phases, testing, security auditing, UI refinement, performance optimization and final documentation.
+
+Preserve existing working functionality and avoid overwriting unrelated files.
+
+The final result must be a secure, reliable, responsive, maintainable and professionally designed enterprise Internship Management Portal that VIRELEO can evaluate for real internal use.
+
+**BEGIN COMPLETE APPLICATION DEVELOPMENT NOW.**
